@@ -32,8 +32,10 @@ The intermediate stages are included so a failing port can be debugged one
 transformation at a time.
 
 HPLuv limits chroma to what is available at every hue, so it cannot represent all
-of sRGB: 3547 entries have P above 100, up to ~1784. Reproduce these, don't clamp.
-`hpluvToRgb` is only meaningful for P in 0–100.
+of sRGB. 3547 entries have P above 100, up to ~1784, even though P is specified as
+a percentage. Current ports all reproduce these values; see
+[#109](https://github.com/hsluv/hsluv/issues/109), which tracks what the correct
+behaviour should be.
 
 ## Testing a port
 
